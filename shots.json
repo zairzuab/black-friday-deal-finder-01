@@ -1,0 +1,6 @@
+[
+  { "file": "screenshots/01-the-edit.jpg", "viewport": { "width": 1280, "height": 800 }, "route": "#/", "description": "Desktop Black Friday edit with search, filters, checked prices, and deal verdicts" },
+  { "file": "screenshots/02-sony-evidence.jpg", "viewport": { "width": 1280, "height": 800 }, "route": "#/deal/sony-xm6", "description": "Sony detail page with source, exact check time, price evidence, and store comparison" },
+  { "file": "screenshots/03-pocket-edit.jpg", "viewport": { "width": 390, "height": 844 }, "route": "#/", "description": "Phone-sized responsive deal finder" },
+  { "file": "screenshots/04-audio-edit.jpg", "viewport": { "width": 1280, "height": 800 }, "route": "#/", "filters": { "category": "Audio" }, "description": "Working category filter showing three Audio deals" }
+]
