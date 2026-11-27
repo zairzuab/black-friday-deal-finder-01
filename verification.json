@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "deals": 15,
+  "stores": 11,
+  "checkedAt": "2026-11-27T18:48:32Z",
+  "desktop": "1280x800",
+  "mobile": "390x844",
+  "screenshots": [
+    "01-the-edit.jpg",
+    "02-sony-evidence.jpg",
+    "03-pocket-edit.jpg",
+    "04-audio-edit.jpg"
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "checks": [
+    "15 cards and 15 detail routes",
+    "every check timestamp and source",
+    "search and empty state",
+    "category, store, discount, budget, and low filters",
+    "price and discount sorting",
+    "saved finds and persistence",
+    "method dialog and Escape",
+    "not-found route",
+    "mobile search and navigation",
+    "no mobile horizontal overflow"
+  ]
+}
