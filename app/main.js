@@ -1,6 +1,9 @@
 import { deals, discount } from './data.js';
 import { listShell, dealCard, detailPage, escape } from './views.js';
 
+import { priceGuidePage } from './guide.js';
+import { categoryPicksStrip } from './category-picks.js';
+
 const content = document.querySelector('#content');
 const defaults = { query: '', category: '', store: '', discount: 0, budget: false, lows: false, savedOnly: false, sort: 'recommended' };
 const state = { ...defaults };
@@ -50,12 +53,16 @@ function refreshResults() {
 function renderRoute() {
   const hash = location.hash || '#/';
   const match = /^#\/deal\/([^/]+)$/.exec(hash);
-  if (match) {
+  if (hash === '#/guide') {
+    content.innerHTML = priceGuidePage();
+    document.title = 'How we check every price — goodfind';
+  } else if (match) {
     const deal = deals.find(deal => deal.id === match[1]);
     content.innerHTML = deal ? detailPage(deal, saved) : `<section class="not-found"><h1>That find isn’t in this edit.</h1><a href="#/">Back to all deals →</a></section>`;
     document.title = deal ? `${deal.name} — goodfind` : 'Find not found — goodfind';
   } else {
     content.innerHTML = listShell(state);
+    document.querySelector('.snapshot').insertAdjacentHTML('afterend', categoryPicksStrip(deals));
     document.title = 'goodfind — Less hype. Better deals.';
     refreshResults();
     document.querySelector('#search').addEventListener('input', event => { state.query = event.target.value; refreshResults(); });
@@ -67,6 +74,8 @@ function renderRoute() {
     });
   }
   updateSavedHeader();
+  const guideNavigation = document.getElementById('guide-link');
+  guideNavigation.setAttribute('aria-current', hash === '#/guide' ? 'page' : 'false');
 }
 function openMethod() { document.querySelector('#method-dialog').showModal(); }
 document.addEventListener('click', event => {
@@ -88,13 +97,12 @@ document.addEventListener('click', event => {
     notify(saved.has(id) ? 'A good find, saved.' : 'Removed from saved finds.');
   }
 });
-document.querySelector('#method-button').addEventListener('click', openMethod);
 const dialog = document.querySelector('#method-dialog');
 dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } });
 document.querySelector('#saved-button').addEventListener('click', () => {
   state.savedOnly = !state.savedOnly;
-  if (location.hash.startsWith('#/deal/')) location.hash = '#/';
+  if (location.hash.startsWith('#/deal/') || location.hash === '#/guide') location.hash = '#/';
   else renderRoute();
 });
 document.addEventListener('keydown', event => {
