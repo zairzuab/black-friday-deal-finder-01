@@ -1,0 +1,12 @@
+{
+  "name": "goodfind-black-friday",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A dependency-free, source-checked Black Friday deal finder.",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "start": "node serve.ts",
+    "dossier": "node main.ts"
+  }
+}
